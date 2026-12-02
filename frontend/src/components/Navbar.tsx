@@ -52,7 +52,7 @@ export function Navbar() {
           </Link>
 
           <a
-            href="http://127.0.0.1:8000/docs"
+            href="/docs"
             target="_blank"
             rel="noreferrer"
             className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-400 transition-colors hover:bg-slate-800/80 hover:text-slate-200 md:inline-flex"

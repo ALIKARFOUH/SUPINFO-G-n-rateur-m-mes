@@ -86,6 +86,18 @@ docker compose up --build
 
 ---
 
+## Déploiement sur Vercel
+
+Le projet est configuré pour un déploiement full-stack en un clic sur **Vercel** (`vercel.json` + `api/index.py` + `requirements.txt`) :
+
+1. Ouvrir [vercel.com/new](https://vercel.com/new) et importer le dépôt GitHub `ALIKARFOUH/SUPINFO-G-n-rateur-m-mes`.
+2. Conserver la racine du projet (`.`) — Vercel détecte automatiquement `vercel.json` (build React Vite + fonction Python FastAPI sur `/api/*`, `/uploads/*`, `/static/*` et `/docs`).
+3. Cliquer sur **Deploy**.
+
+> **Note sur la persistance en serverless :** sur Vercel (`VERCEL=1`), l'application bascule automatiquement sur `/tmp/memeforge` pour SQLite et les fichiers uploadés afin d'éviter toute erreur de système de fichiers en lecture seule. Pour une persistance longue durée en production, définissez la variable d'environnement `MEMEFORGE_DATABASE_URL` vers une base PostgreSQL (ex. Neon / Supabase).
+
+---
+
 ## Tests et Vérification
 
 ### Tests Backend (`pytest`)

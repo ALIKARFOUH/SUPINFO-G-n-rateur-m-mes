@@ -9,13 +9,24 @@ from app.routers import memes, templates
 from app.services.image_service import ensure_starter_templates
 
 
-@asynccontextmanager
-async def lifespan(_app: FastAPI):
+def _bootstrap_runtime() -> None:
     settings.ensure_directories()
     init_db()
-    ensure_starter_templates(settings.templates_dir)
+    try:
+        ensure_starter_templates(settings.templates_dir)
+    except OSError:
+        # Starter templates are already bundled in read-only deployments (e.g. Vercel)
+        pass
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    _bootstrap_runtime()
     yield
 
+
+# Bootstrap safely at import time as well for serverless platforms (Vercel)
+_bootstrap_runtime()
 
 app = FastAPI(
     title=settings.app_name,
@@ -31,9 +42,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Ensure directories exist before StaticFiles mount
-settings.ensure_directories()
 
 app.mount("/uploads", StaticFiles(directory=str(settings.upload_dir)), name="uploads")
 app.mount("/static", StaticFiles(directory=str(settings.static_dir)), name="static")

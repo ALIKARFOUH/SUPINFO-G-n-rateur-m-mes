@@ -1,0 +1,6 @@
+fastapi==0.115.12
+sqlalchemy==2.0.38
+pydantic==2.10.6
+pydantic-settings==2.8.1
+pillow==11.1.0
+python-multipart==0.0.20

@@ -138,9 +138,13 @@ export function StudioPage({ onNotify }: StudioPageProps) {
     setIsPublishing(true);
     try {
       const renderedBlob = await canvasHandleRef.current.exportBlob('image/png');
+      const safeOriginal =
+        editor.originalBlob && editor.originalBlob.size <= 2.5 * 1024 * 1024
+          ? editor.originalBlob
+          : null;
       const saved = await publishMeme({
         renderedBlob,
-        originalBlob: editor.originalBlob,
+        originalBlob: safeOriginal,
         title: editor.title,
         layers: editor.layers,
       });
